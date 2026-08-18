@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Encabezado básico de la página: idioma, título y estilos. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contáctenos | Boreal</title>
+  <meta name="description" content="Formulario de contacto para reservas de expediciones aurorales." />
+
+  <!-- Fuentes externas para mejorar el diseño visual. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Se conecta con el archivo CSS principal. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body class="page-body">
+  <!-- Menú de navegación para moverse entre páginas. -->
+  <header>
+    <div class="wrap">
+      <nav>
+        <a href="{{ url_for('index') }}" class="brand"><span class="dot"></span> BOREAL</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="hamburger" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </label>
+        <div class="nav-links">
+          <a href="{{ url_for('index') }}#cielo">Cielo hoy</a>
+          <a href="{{ url_for('index') }}#bitacora">Expediciones</a>
+          <a href="{{ url_for('index') }}#funciona">Cómo funciona</a>
+          <a href="{{ url_for('contacto') }}">Contáctenos</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada de la sección de contacto. -->
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Reservas y consultas</p>
+        <h1>Hablemos de tu próxima noche bajo el cielo polar.</h1>
+        <p>Si quieres reservar una expedición o pedir información personalizada, completa este formulario y te responderemos lo antes posible.</p>
+      </div>
+    </section>
+
+    <!-- Bloque principal del formulario y datos de contacto. -->
+    <section class="contact-section">
+      <div class="wrap contact-shell">
+        <aside class="contact-card">
+          <p class="eyebrow">Contacto</p>
+          <h2>Información de atención</h2>
+          <div class="contact-info">
+            <div class="contact-info-item">
+              <strong>Correo</strong>
+              hola@borealexpediciones.com
+            </div>
+            <div class="contact-info-item">
+              <strong>Teléfono</strong>
+              +57 300 000 0000
+            </div>
+            <div class="contact-info-item">
+              <strong>Horario</strong>
+              Lunes a sábado · 08:00 – 18:00 CET
+            </div>
+            <div class="contact-info-item">
+              <strong>Ubicación</strong>
+              Tromsø, Noruega · Salidas por Europa y América del Norte
+            </div>
+          </div>
+        </aside>
+
+        <!-- Formulario para enviar un mensaje. -->
+        <form class="contact-form" method="POST" action="{{ url_for('contacto') }}">
+          <div>
+            <p class="eyebrow">Formulario</p>
+            <h2>Envíanos tu mensaje</h2>
+          </div>
+
+          <!-- Muestra mensajes de confirmación o error enviados desde Flask. -->
+          {% with messages = get_flashed_messages() %}
+            {% if messages %}
+              <div class="flash-box">
+                {% for message in messages %}
+                  <p>{{ message }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          <div class="form-row">
+            <label>
+              Nombre
+              <input type="text" name="nombre" placeholder="Tu nombre" required />
+            </label>
+            <label>
+              Correo
+              <input type="email" name="correo" placeholder="tu@email.com" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              País
+              <input type="text" name="pais" placeholder="Ej. Colombia" />
+            </label>
+            <label>
+              Teléfono
+              <input type="tel" name="telefono" placeholder="+57 300 000 0000" />
+            </label>
+          </div>
+
+          <label>
+            Mensaje
+            <textarea name="mensaje" placeholder="Cuéntanos qué buscas, fechas, destino o cuántas personas son..." required></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página con links útiles. -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="{{ url_for('index') }}" class="brand"><span class="dot"></span> BOREAL</a>
+          <p style="color: var(--ink-dim); font-size: 0.9rem; margin-top: 16px; max-width: 34ch;">Expediciones fotográficas de grupo reducido al círculo polar ártico.</p>
+        </div>
+
+        <div>
+          <h4>Expediciones</h4>
+          <ul>
+            <li><a href="{{ url_for('index') }}#bitacora">Tromsø</a></li>
+            <li><a href="{{ url_for('index') }}#bitacora">Abisko</a></li>
+            <li><a href="{{ url_for('index') }}#bitacora">Yellowknife</a></li>
+            <li><a href="{{ url_for('index') }}#bitacora">Islandia</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Compañía</h4>
+          <ul>
+            <li><a href="{{ url_for('index') }}">Inicio</a></li>
+            <li><a href="{{ url_for('index') }}#funciona">Cómo funciona</a></li>
+            <li><a href="{{ url_for('contacto') }}">Contáctenos</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span>© 2026 Boreal Expediciones</span>
+        <span>Círculo polar ártico</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- La cabecera del documento: define el idioma, la vista móvil y el título de la página. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boreal — Expediciones fotográficas a la aurora boreal</title>
+  <meta name="description" content="Expediciones fotográficas guiadas al círculo polar ártico." />
+
+  <!-- Cargamos fuentes de Google para mejorar la tipografía. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Enlazamos el archivo CSS que define el diseño visual. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <!-- Encabezado con el menú principal de navegación. -->
+  <header>
+    <div class="wrap">
+      <nav>
+        <a href="{{ url_for('index') }}" class="brand"><span class="dot"></span> BOREAL</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="hamburger" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </label>
+        <div class="nav-links">
+          <a href="#cielo">Cielo hoy</a>
+          <a href="#bitacora">Expediciones</a>
+          <a href="#funciona">Cómo funciona</a>
+          <a href="{{ url_for('contacto') }}">Contáctenos</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero principal con fondo, estrellas y frase promocional. -->
+  <section class="hero">
+    <div class="hero-photo"></div>
+    <div class="stars"></div>
+    <div class="aurora"><span></span><span></span><span></span></div>
+
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Expediciones fotográficas · Círculo polar ártico</p>
+        <h1>El cielo se enciende siete meses al año.<br><em>Nosotros seguimos el rastro.</em></h1>
+        <p>Grupos de máximo ocho personas, guiados por meteorólogos que persiguen el índice Kp y el cielo despejado, no el calendario.</p>
+        <div class="cta-row">
+          <a href="#bitacora" class="btn btn-secondary">Ver destinos</a>
+          <a href="#funciona" class="btn btn-secondary">Cómo funciona</a>
+          <a href="{{ url_for('contacto') }}" class="btn btn-primary">Contáctenos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de pronóstico del cielo en vivo. -->
+  <section id="cielo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Estado del cielo — Tromsø</p>
+        <h2>Cielo hoy</h2>
+        <p>El pronóstico del óvalo auroral y el mapa de nubes ayudan a decidir el mejor momento para salir.</p>
+      </div>
+
+      <div class="readout reveal">
+        <div class="readout-head">
+          <span class="eyebrow">Panel en vivo</span>
+          <span class="live">en vivo</span>
+        </div>
+
+        <div class="sky-grid">
+          <figure class="sky-visual">
+            <img src="https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg" alt="Pronóstico auroral" loading="lazy" />
+            <figcaption>Óvalo auroral pronosticado · NOAA SWPC</figcaption>
+          </figure>
+
+          <figure class="sky-visual">
+            <iframe src="https://embed.windy.com/embed2.html?lat=69.649&lon=18.955&detailLat=69.649&detailLon=18.955&zoom=6&level=surface&overlay=clouds&menu=&message=true&marker=true&calendar=now&type=map&location=coordinates&metricWind=default&metricTemp=default" title="Mapa de nubosidad en vivo sobre Tromsø" loading="lazy"></iframe>
+            <figcaption>Nubosidad en vivo sobre Tromsø · Windy</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bitacora">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Bitácora de avistamiento</p>
+        <h2>Cuatro puntos donde el cielo casi nunca falla</h2>
+      </div>
+
+      <div class="filter-and-log">
+        <input type="radio" name="kp-filter" id="f-all" class="filter-input" checked>
+        <label for="f-all">Todas</label>
+
+        <input type="radio" name="kp-filter" id="f-easy" class="filter-input">
+        <label for="f-easy">Kp bajo · fácil</label>
+
+        <input type="radio" name="kp-filter" id="f-hard" class="filter-input">
+        <label for="f-hard">Kp alto · cielo activo</label>
+
+        <div class="log">
+          <div class="log-card reveal" data-kp="2">
+            <a href="#lb-tromso" class="log-photo"><img src="https://images.pexels.com/photos/6321128/pexels-photo-6321128.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aurora en Tromsø" loading="lazy" /></a>
+            <div class="log-top">
+              <div>
+                <h3>Tromsø, Noruega</h3>
+                <p class="coords">69.6492° N · 18.9553° E</p>
+              </div>
+              <span class="kp-tag">Kp mín. 2</span>
+            </div>
+            <p>Fiordos abiertos y cielos que se despejan rápido entre bandas de nubes atlánticas.</p>
+            <span class="season">Temporada: septiembre – marzo</span>
+          </div>
+
+          <div class="log-card reveal" data-kp="3">
+            <a href="#lb-abisko" class="log-photo"><img src="https://images.pexels.com/photos/1933316/pexels-photo-1933316.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aurora en Abisko" loading="lazy" /></a>
+            <div class="log-top">
+              <div>
+                <h3>Abisko, Suecia</h3>
+                <p class="coords">68.3492° N · 18.7746° E</p>
+              </div>
+              <span class="kp-tag">Kp mín. 3</span>
+            </div>
+            <p>Un valle seco crea un “agujero azul” de cielo despejado incluso con nubes alrededor.</p>
+            <span class="season">Temporada: octubre – marzo</span>
+          </div>
+
+          <div class="log-card reveal" data-kp="2">
+            <a href="#lb-yellowknife" class="log-photo"><img src="https://images.pexels.com/photos/10903696/pexels-photo-10903696.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aurora en Yellowknife" loading="lazy" /></a>
+            <div class="log-top">
+              <div>
+                <h3>Yellowknife, Canadá</h3>
+                <p class="coords">62.4540° N · 114.3718° O</p>
+              </div>
+              <span class="kp-tag">Kp mín. 2</span>
+            </div>
+            <p>Bajo el óvalo auroral casi permanente. Noches largas, aire seco y horizontes limpios.</p>
+            <span class="season">Temporada: noviembre – abril</span>
+          </div>
+
+          <div class="log-card reveal" data-kp="4">
+            <a href="#lb-islandia" class="log-photo"><img src="https://images.pexels.com/photos/5226130/pexels-photo-5226130.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aurora en Islandia" loading="lazy" /></a>
+            <div class="log-top">
+              <div>
+                <h3>Tierras Altas, Islandia</h3>
+                <p class="coords">64.9631° N · 19.0208° O</p>
+              </div>
+              <span class="kp-tag">Kp mín. 4</span>
+            </div>
+            <p>Requiere un cielo más activo, pero recompensa con reflejos sobre glaciares y lagunas.</p>
+            <span class="season">Temporada: septiembre – abril</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funciona">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>No se sigue un calendario. Se sigue el cielo.</h2>
+      </div>
+
+      <div class="flow">
+        <details class="flow-step reveal" open>
+          <summary>
+            <div class="dial dial-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></div>
+            <h3>Ventana de varias noches</h3>
+          </summary>
+          <p>La actividad solar cambia de una noche a otra. Observar 4 a 7 noches mejora mucho las probabilidades.</p>
+        </details>
+
+        <details class="flow-step reveal">
+          <summary>
+            <div class="dial dial-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+            <h3>El índice Kp</h3>
+          </summary>
+          <p>El índice Kp mide la actividad geomagnética. A partir de Kp 2–3 suele aparecer un óvalo auroral visible.</p>
+        </details>
+
+        <details class="flow-step reveal">
+          <summary>
+            <div class="dial dial-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div>
+            <h3>Cobertura de nubes</h3>
+          </summary>
+          <p>Si hay mucho nublado, el Kp alto no sirve de nada. El cielo despejado es igual de importante.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="{{ url_for('index') }}" class="brand"><span class="dot"></span> BOREAL</a>
+          <p style="color: var(--ink-dim); font-size: 0.9rem; margin-top: 16px; max-width: 34ch;">Expediciones fotográficas de grupo reducido al círculo polar ártico.</p>
+        </div>
+        <div>
+          <h4>Expediciones</h4>
+          <ul>
+            <li><a href="#bitacora">Tromsø</a></li>
+            <li><a href="#bitacora">Abisko</a></li>
+            <li><a href="#bitacora">Yellowknife</a></li>
+            <li><a href="#bitacora">Islandia</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Compañía</h4>
+          <ul>
+            <li><a href="#">Sobre nosotros</a></li>
+            <li><a href="#">Guías</a></li>
+            <li><a href="{{ url_for('contacto') }}">Contáctenos</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <span>© 2026 Boreal Expediciones</span>
+        <span>Círculo polar ártico</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
